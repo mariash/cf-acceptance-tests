@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"os"
@@ -17,6 +18,18 @@ type server struct {
 
 func (s *server) Run(c context.Context, r *protobuff.Request) (*protobuff.Response, error) {
 	return &protobuff.Response{Body: "Hello"}, nil
+}
+
+func (s *server) RunClientStream(stream protobuff.Test_RunClientStreamServer) error {
+	for {
+		_, err := stream.Recv()
+		if err == io.EOF {
+			return stream.SendAndClose(&protobuff.Response{
+				Body: "Stream Ended",
+			})
+		}
+	}
+	return nil
 }
 
 func main() {

@@ -6,6 +6,7 @@ package test;
 
 service Test {
   rpc Run(Request) returns (Response) {}
+  rpc RunClientStream(stream Request) returns (Response) {}
 }
 
 message Request {}
