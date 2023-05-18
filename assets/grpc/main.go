@@ -22,7 +22,8 @@ func (s *server) Run(c context.Context, r *protobuff.Request) (*protobuff.Respon
 
 func (s *server) RunClientStream(stream protobuff.Test_RunClientStreamServer) error {
 	for {
-		_, err := stream.Recv()
+		req, err := stream.Recv()
+		fmt.Printf("received req %#v\n", req)
 		if err == io.EOF {
 			return stream.SendAndClose(&protobuff.Response{
 				Body: "Stream Ended",
